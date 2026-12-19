@@ -1,5 +1,7 @@
 # GroundCheck
 
+**[Try GroundCheck live](https://portfolio.ranjanjamnis.com/groundcheck/)** · Press **Check grounding** to run the mixed example. The first check downloads about 193 MB. Use a recent desktop browser with WebAssembly SIMD.
+
 Check a short English answer against a policy, one claim at a time. Expand any verdict to compare the original passages. Export the report as JSON or use the same checker from Python.
 
 ![GroundCheck showing a mixed answer and the highlighted refund deadline discrepancy](docs/playground.jpg)
