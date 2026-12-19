@@ -4,4 +4,11 @@ __pycache__/
 .env*
 *.log
 scratch/
+*.pem
+*.key
+*.pfx
+credentials*.json
+secrets*.json
+.vscode/
+.idea/
 

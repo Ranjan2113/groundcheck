@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroundCheck · Claim verification</title><link rel="stylesheet" href="style.css"><script defer src="ui.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<strong class="brand"><svg width="34" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M18 2 34 11 18 20 2 11Z" fill="#b5f4cb"/><path d="M2 18 18 27 34 18M2 25 18 34 34 25"/></svg>GroundCheck</strong>
+<nav><button class="active">Playground</button><button>Evaluation</button><button>Methodology</button></nav>
+<small class="status">Local inference</small></div></header>
+<main class="wrap">
+<section>
+<div class="heading"><div><h1>Check an answer</h1><p>See which claims your source supports and where the answer goes beyond it.</p></div>
+<label class="example">Example <select id="demo" aria-label="Example"></select></label></div>
+<div class="grid">
+<article><div class="row"><b><i>01</i>Reference document</b><button class="clear">Clear</button></div><textarea aria-label="Reference document" id="reference" placeholder="Paste a policy or source text…"></textarea><footer></footer></article>
+<article><div class="row"><b><i>02</i>AI answer</b><button class="clear">Clear</button></div><textarea aria-label="AI answer" id="answer" placeholder="Paste the answer to verify…"></textarea><footer></footer></article>
+</div>
+<div class="actions"><details id="facts"><summary>Required facts <span id="count"></span></summary><textarea id="required" aria-label="Required facts" placeholder="One fact per line"></textarea></details>
+<button id="run">Check grounding <span>→</span></button></div>
+<div role="status" id="notice"></div>
+<div id="report" hidden>
+<div class="row"><h2>Verification report</h2><button id="save">↓ &nbsp; Export JSON</button></div>
+<div class="meter"><strong id="percent"></strong><div>Claim support rate<div id="track"></div></div><div id="filters"></div></div>
+<div id="rows"></div><div id="missing"></div>
+</div></section>
+<section hidden><h1>Evaluation</h1><p>First run on 30 labeled claims across 10 short policies. Each policy has one claim per verdict.</p><article id="stats"></article>
+<p>False support measures incorrect approvals among 20 negative cases. This small, author-written set cannot establish production accuracy.</p>
+<h2>Hybrid errors</h2><div id="errors"></div></section>
+<section hidden><h1>Methodology</h1><article class="copy">
+<h2>What counts as evidence?</h2><p>GroundCheck splits short English answers at sentence boundaries and some clause breaks. Each claim is checked against every source passage. Select a verdict to inspect the original wording.</p>
+<h2>How verdicts work</h2><p>Exact matches and simple quantity changes are checked first. A local DeBERTa v3 Small model then estimates entailment and contradiction. Both need a score of at least 0.80. Contradictions also need a shared content word. Conflicting or inconclusive evidence produces an unsupported verdict.</p>
+<h2>Where to use judgment</h2><p>A related passage may discuss a different issue. The model can misread exceptions, units, and pronouns. The support rate counts supported claims equally. Required facts are checked separately against supported claims only.</p>
+<h2>Privacy</h2><p>Checks run on your local server. Your inputs stay on this device. Exported reports include claim text and evidence.</p></article></section>
+</main></body></html>

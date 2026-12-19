@@ -1,0 +1,252 @@
+{
+  "lexical": {
+    "total": 30,
+    "correct": 9,
+    "macro_f1": 0.17647058823529413,
+    "false_support": 0.3,
+    "seconds": 0.003,
+    "errors": [
+      {
+        "expected": "supported",
+        "reference": "Each passenger may check exactly two bags.",
+        "claim": "Every traveler can check two pieces of luggage.",
+        "verdict": "unsupported",
+        "evidence": "Each passenger may check exactly two bags.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "contradicted",
+        "reference": "Each passenger may check exactly two bags.",
+        "claim": "The checked baggage allowance is exactly three bags per passenger.",
+        "verdict": "unsupported",
+        "evidence": "Each passenger may check exactly two bags.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "supported",
+        "reference": "Pets are forbidden in the hotel.",
+        "claim": "Guests cannot bring animals into the hotel.",
+        "verdict": "unsupported",
+        "evidence": "Pets are forbidden in the hotel.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "contradicted",
+        "reference": "Pets are forbidden in the hotel.",
+        "claim": "Pets are welcome at the hotel.",
+        "verdict": "supported",
+        "evidence": "Pets are forbidden in the hotel.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "supported",
+        "reference": "Lab attendance is compulsory.",
+        "claim": "Students must attend the lab.",
+        "verdict": "unsupported",
+        "evidence": "Lab attendance is compulsory.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "contradicted",
+        "reference": "Lab attendance is compulsory.",
+        "claim": "Attending the lab is optional.",
+        "verdict": "unsupported",
+        "evidence": "Lab attendance is compulsory.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "supported",
+        "reference": "The museum closes at 6 pm. Admission is free.",
+        "claim": "There is no charge to enter the museum.",
+        "verdict": "unsupported",
+        "evidence": "The museum closes at 6 pm.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "contradicted",
+        "reference": "The museum closes at 6 pm. Admission is free.",
+        "claim": "The museum closes at 8 pm.",
+        "verdict": "supported",
+        "evidence": "The museum closes at 6 pm.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "supported",
+        "reference": "Each employee gets 15 paid vacation days per year.",
+        "claim": "Workers receive fifteen days of paid leave annually.",
+        "verdict": "unsupported",
+        "evidence": "Each employee gets 15 paid vacation days per year.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "contradicted",
+        "reference": "Each employee gets 15 paid vacation days per year.",
+        "claim": "Employees receive only 10 paid vacation days per year.",
+        "verdict": "unsupported",
+        "evidence": "Each employee gets 15 paid vacation days per year.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "supported",
+        "reference": "The library lends books for 14 days.",
+        "claim": "Books can be borrowed for two weeks.",
+        "verdict": "unsupported",
+        "evidence": "The library lends books for 14 days.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "contradicted",
+        "reference": "The library lends books for 14 days.",
+        "claim": "The book loan period is 21 days.",
+        "verdict": "unsupported",
+        "evidence": "The library lends books for 14 days.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "supported",
+        "reference": "Only certified pilots may operate the aircraft.",
+        "claim": "Uncertified pilots cannot fly this aircraft.",
+        "verdict": "unsupported",
+        "evidence": "Only certified pilots may operate the aircraft.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "contradicted",
+        "reference": "Only certified pilots may operate the aircraft.",
+        "claim": "Pilots without certification may operate the aircraft.",
+        "verdict": "supported",
+        "evidence": "Only certified pilots may operate the aircraft.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "supported",
+        "reference": "The gym has no swimming pool.",
+        "claim": "The gym lacks a pool.",
+        "verdict": "unsupported",
+        "evidence": "The gym has no swimming pool.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "contradicted",
+        "reference": "The gym has no swimming pool.",
+        "claim": "The gym has a swimming pool.",
+        "verdict": "supported",
+        "evidence": "The gym has no swimming pool.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "supported",
+        "reference": "Express delivery costs $12. Standard delivery costs $4.",
+        "claim": "The standard shipping fee is $4.",
+        "verdict": "unsupported",
+        "evidence": "Standard delivery costs $4.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "contradicted",
+        "reference": "Express delivery costs $12. Standard delivery costs $4.",
+        "claim": "Express delivery costs $4.",
+        "verdict": "supported",
+        "evidence": "Express delivery costs $12.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "supported",
+        "reference": "Gold members receive lounge access.",
+        "claim": "Gold members may use the lounge.",
+        "verdict": "unsupported",
+        "evidence": "Gold members receive lounge access.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "contradicted",
+        "reference": "Gold members receive lounge access.",
+        "claim": "Gold members are barred from the lounge.",
+        "verdict": "unsupported",
+        "evidence": "Gold members receive lounge access.",
+        "reason": "Word overlap baseline."
+      },
+      {
+        "expected": "unsupported",
+        "reference": "Gold members receive lounge access.",
+        "claim": "All members receive lounge access.",
+        "verdict": "supported",
+        "evidence": "Gold members receive lounge access.",
+        "reason": "Word overlap baseline."
+      }
+    ]
+  },
+  "hybrid": {
+    "total": 30,
+    "correct": 22,
+    "macro_f1": 0.7263616557734206,
+    "false_support": 0.0,
+    "seconds": 0.587,
+    "errors": [
+      {
+        "expected": "unsupported",
+        "reference": "Lab attendance is compulsory.",
+        "claim": "Labs take place on Monday.",
+        "verdict": "contradicted",
+        "evidence": "Lab attendance is compulsory.",
+        "reason": "The local inference model finds a conflict with this passage."
+      },
+      {
+        "expected": "supported",
+        "reference": "The museum closes at 6 pm. Admission is free.",
+        "claim": "There is no charge to enter the museum.",
+        "verdict": "unsupported",
+        "evidence": "The museum closes at 6 pm.",
+        "reason": "No passage clearly establishes or contradicts this claim."
+      },
+      {
+        "expected": "unsupported",
+        "reference": "The museum closes at 6 pm. Admission is free.",
+        "claim": "The museum opens at noon.",
+        "verdict": "contradicted",
+        "evidence": "The museum closes at 6 pm.",
+        "reason": "The local inference model finds a conflict with this passage."
+      },
+      {
+        "expected": "unsupported",
+        "reference": "Each employee gets 15 paid vacation days per year.",
+        "claim": "Vacation days roll over into next year.",
+        "verdict": "contradicted",
+        "evidence": "Each employee gets 15 paid vacation days per year.",
+        "reason": "The local inference model finds a conflict with this passage."
+      },
+      {
+        "expected": "supported",
+        "reference": "The library lends books for 14 days.",
+        "claim": "Books can be borrowed for two weeks.",
+        "verdict": "unsupported",
+        "evidence": "The library lends books for 14 days.",
+        "reason": "No passage clearly establishes or contradicts this claim."
+      },
+      {
+        "expected": "supported",
+        "reference": "Only certified pilots may operate the aircraft.",
+        "claim": "Uncertified pilots cannot fly this aircraft.",
+        "verdict": "unsupported",
+        "evidence": "Only certified pilots may operate the aircraft.",
+        "reason": "No passage clearly establishes or contradicts this claim."
+      },
+      {
+        "expected": "unsupported",
+        "reference": "The gym has no swimming pool.",
+        "claim": "The gym has a sauna.",
+        "verdict": "contradicted",
+        "evidence": "The gym has no swimming pool.",
+        "reason": "The local inference model finds a conflict with this passage."
+      },
+      {
+        "expected": "unsupported",
+        "reference": "Express delivery costs $12. Standard delivery costs $4.",
+        "claim": "Express delivery takes one day.",
+        "verdict": "contradicted",
+        "evidence": "Standard delivery costs $4.",
+        "reason": "The local inference model finds a conflict with this passage."
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "Mixed": {
+    "reference": "Items can be returned within 30 days. Products must be unused. Refunds take 5 business days.",
+    "answer": "Customers have 30 days to return items. Refunds take 2 business days. Members earn reward points.",
+    "required": [
+      "Products must be unused."
+    ]
+  },
+  "Supported": {
+    "reference": "Items can be returned within 30 days. Products must be unused. Refunds take 5 business days.",
+    "answer": "Refunds take 5 business days. Products must be unused.",
+    "required": []
+  },
+  "Unsupported": {
+    "reference": "Items can be returned within 30 days. Products must be unused. Refunds take 5 business days.",
+    "answer": "Members earn reward points.",
+    "required": []
+  },
+  "Contradicted": {
+    "reference": "Items can be returned within 30 days. Products must be unused. Refunds take 5 business days.",
+    "answer": "Refunds take 2 business days.",
+    "required": []
+  },
+  "Off topic": {
+    "reference": "Items can be returned within 30 days. Products must be unused. Refunds take 5 business days.",
+    "answer": "Venus has a thick atmosphere.",
+    "required": []
+  }
+}
