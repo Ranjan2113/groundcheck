@@ -73,16 +73,39 @@ function render(filter='all'){
   });
   $('report').hidden=false;
 }
+const browserMode=document.body.hasAttribute('data-browser');
+let worker;
+function browserCheck(input){
+  return new Promise((resolve,reject)=>{
+    worker??=new Worker('worker.mjs',{type:'module'});
+    worker.onmessage=({data})=>{
+      if(data.progress)$('notice').textContent=data.progress;
+      else if(data.error)reject(new Error(data.error));
+      else resolve(data.result);
+    };
+    worker.onerror=()=>{
+      worker.terminate();
+      worker=null;
+      reject(new Error('Could not start inference. Try a current desktop browser or the Python version.'));
+    };
+    worker.postMessage(input);
+  });
+}
+async function serverCheck(input){
+  const response=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
+  const data=await response.json();
+  if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:'Check input lengths and number of required facts.');
+  return data;
+}
 $('run').onclick=async()=>{
   const version=revision;
   $('run').disabled=true;
   $('notice').textContent='Checking locally…';
   try{
-    const response=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({reference:fields[0].value,answer:fields[1].value,required:facts()})});
-    const data=await response.json();
-    if(version!==revision)return;
-    if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:'Check input lengths and number of required facts.');
+    const input={reference:fields[0].value,answer:fields[1].value,required:facts()};
+    if(!input.reference.trim()||!input.answer.trim())throw Error('Enter both a reference and an answer.');
+    const data=await (browserMode?browserCheck:serverCheck)(input);
+    if(version!==revision){$('notice').textContent='Inputs changed. Run the check again.';return}
     report=data;
     $('notice').textContent='';
     render();
@@ -102,7 +125,7 @@ async function init(){
     const data=examples[$('demo').value];
     fields.forEach(field=>field.value=data?[data[field.id]].flat().join('\n'):'');
     changed();
-    if(data)$('run').click();
+    if(data&&!browserMode)$('run').click();
   };
   $('demo').onchange();
   const table=add($('stats'),'table','');

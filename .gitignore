@@ -11,4 +11,5 @@ credentials*.json
 secrets*.json
 .vscode/
 .idea/
+node_modules/
 

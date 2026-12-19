@@ -71,3 +71,9 @@ My next change would be to check that both passages describe the same attribute 
 ## Codex
 
 I used Codex to build the checker, create examples, implement the UI and run the tests. The evaluation cases were frozen first to make the order of work inspectable. The mixed demo exposed the return-window versus refund-time error that motivated the shared-word check.
+
+## Browser build and licenses
+
+The static build is designed for GitHub Pages. A Web Worker runs the same quantized weights with [ONNX Runtime Web](https://github.com/microsoft/onnxruntime/blob/v1.23.2/LICENSE) (MIT) and [Hugging Face Tokenizers](https://github.com/huggingface/tokenizers.js) (Apache 2.0). The [model and vocabulary](https://huggingface.co/cross-encoder/nli-deberta-v3-small) are distributed unchanged under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The first check downloads about 193 MB. Inference happens on the visitor's device.
+
+The browser rules mirror the Python implementation. Tokenization and floating point differences can affect predictions. The Evaluation tab reports the Python run. To compare the browser runtime locally, run the build steps in [pages.yml](.github/workflows/pages.yml) through `node browser/test.mjs`. Serve `scratch/site` with a static HTTP server.

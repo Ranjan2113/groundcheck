@@ -1,0 +1,41 @@
+name: Publish GroundCheck
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'browser/**', 'setup_model.py', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix browser --ignore-scripts --no-audit --no-fund
+      - run: python3 setup_model.py
+      - run: python3 browser/build.py
+      - run: curl -fsSL https://raw.githubusercontent.com/microsoft/onnxruntime/v1.23.2/LICENSE -o scratch/site/ONNX-LICENSE.txt
+      - run: node browser/test.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: scratch/site
+          retention-days: 1
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
